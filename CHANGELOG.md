@@ -2,6 +2,13 @@
 
 This file follows [Keep a Changelog](https://keepachangelog.com). Versions follow [Semantic Versioning](https://semver.org).
 
+## Unreleased
+
+### Licence
+- Note about the name and the logo, from section 7 of the GPL, points (c) and (e): a modified version must use another name and another logo,
+  and must say that it is modified. It is in the README, on the wiki, and next to the images in `assets/NOTICE`. Version 1.0.0 was published
+  without this note. The code, the images, MMPX and the fonts keep the same licences
+
 ## 1.0.0: finished on 30 December 2026
 
 ### Added

@@ -326,6 +326,10 @@ envoies.
   contient le jeu d'origine : il sert à ton usage personnel, et ne doit pas être partagé.
 - **Aucun droit sur le travail des autres.** La licence ne couvre que Cartshard. Les noms de consoles et d'entreprises appartiennent à
   leurs propriétaires, et le projet n'est pas affilié avec eux.
+- **Le nom et le logo.** « Cartshard » et son logo désignent le projet officiel. La GPL-3.0-or-later couvre le code et les images, mais ne
+  donne aucun droit d'utiliser le nom ou le logo comme marque. Une version modifiée doit donc porter un autre nom et un autre logo, et
+  doit dire qu'elle est modifiée. Dire « basé sur Cartshard » est permis. Cette note s'appuie sur la [section 7](LICENSE#L343) de la
+  licence, points (c) et (e). Elle s'applique à partir de maintenant : la version 1.0.0 a été publiée sans elle.
 - **Recherche, préservation, interopérabilité.** Le projet n'encourage pas le piratage. Le droit de la rétro-ingénierie dépend du pays et
   du but : ceci n'est pas un avis juridique.
 - **De nouveaux outils, pas le travail des autres.** Nous construisons pour des machines dont peu de gens s'occupent. Nous citons ceux qui

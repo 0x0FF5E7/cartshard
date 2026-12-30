@@ -315,6 +315,10 @@ Never attach a commercial game or an original BIOS, not even to explain a bug. I
   contains the original game: it is for your personal use, and must not be shared.
 - **No rights over the work of others.** The licence covers Cartshard only. Names of consoles and companies belong to their owners, and the
   project is not affiliated with them.
+- **The name and the logo.** "Cartshard" and its logo identify the official project. GPL-3.0-or-later covers the code and the images, but
+  gives no right to use the name or the logo as a brand. A modified version must therefore use another name and another logo, and must
+  say that it is modified. Saying "based on Cartshard" is allowed. This note uses [section 7](LICENSE#L343) of the licence, points (c)
+  and (e). It applies from now on: version 1.0.0 was published without it.
 - **Research, preservation, interoperability.** The project does not encourage piracy. The law on reverse engineering depends on the
   country and the purpose: this is not legal advice.
 - **New tools, not taken work.** We build for machines that few people care for. We credit those who studied them first, do not copy
