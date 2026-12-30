@@ -37,8 +37,8 @@
 </p>
 
 > [!IMPORTANT]
-> **Version 1.0 is finished and ready.** One console works, on Windows and Linux. There is no download yet: until it is published, you
-> [build it](#build-and-play) yourself. Nothing has been compared with a real console by this project. The banner is concept art. In all
+> **Version 1.0 is finished and ready.** One console works, on Windows and Linux. [Download it](https://github.com/0x0FF5E7/cartshard/releases/latest),
+> or [build it](#build-and-play) yourself. Nothing has been compared with a real console by this project. The banner is concept art. In all
 > the other animations, the game and the menus come from the drawing code of the program, and only the frame around them, the labels and
 > the pointer were added.
 

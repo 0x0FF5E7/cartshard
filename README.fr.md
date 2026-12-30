@@ -37,8 +37,8 @@
 </p>
 
 > [!IMPORTANT]
-> **La version 1.0 est terminée et prête.** Une console fonctionne, sous Windows et Linux. Il n'y a encore rien à télécharger : en
-> attendant sa publication, tu peux la [construire](#construire-et-jouer) toi-même. Le projet n'a rien comparé avec une vraie console. La
+> **La version 1.0 est terminée et prête.** Une console fonctionne, sous Windows et Linux. Tu peux la
+> [télécharger](https://github.com/0x0FF5E7/cartshard/releases/latest) ou la [construire](#construire-et-jouer) toi-même. Le projet n'a rien comparé avec une vraie console. La
 > bannière est une illustration. Dans toutes les autres animations, le jeu et les menus viennent du code de dessin du programme : seuls le
 > cadre, les étiquettes et le pointeur ont été ajoutés.
 
