@@ -1,0 +1,10 @@
+[package]
+name = "cartshard-cpu65"
+description = "Decoder and reference interpreter for the NMOS 6502"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

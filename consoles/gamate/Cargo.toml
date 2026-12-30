@@ -1,0 +1,17 @@
+[package]
+name = "cartshard-gamate"
+description = "The Gamate: memory map, cartridges, screen, timer and controller"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+cartshard-core.path = "../../common/core"
+cartshard-cpu65.path = "../../common/cpu65"
+
+[dev-dependencies]
+cartshard-sound.path = "../../common/sound"
+
+[lints]
+workspace = true

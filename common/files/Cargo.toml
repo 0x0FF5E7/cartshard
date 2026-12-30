@@ -1,0 +1,10 @@
+[package]
+name = "cartshard-files"
+description = "Safe reading and writing of files"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

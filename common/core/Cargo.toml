@@ -1,0 +1,13 @@
+[package]
+name = "cartshard-core"
+description = "Interface shared by every console, with machine states"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+cartshard-recomp.path = "../recomp"
+
+[lints]
+workspace = true

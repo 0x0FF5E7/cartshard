@@ -1,0 +1,18 @@
+[package]
+name = "cartshard-recomp"
+description = "Turns 6502 code into native code"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+cartshard-cpu65.path = "../cpu65"
+cranelift-codegen = "0.139"
+cranelift-frontend = "0.139"
+cranelift-jit = "0.139"
+cranelift-module = "0.139"
+cranelift-native = "0.139"
+
+[lints]
+workspace = true

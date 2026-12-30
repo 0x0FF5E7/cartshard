@@ -1,0 +1,20 @@
+[package]
+name = "cartshard-player"
+description = "The player"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+retroarch = ["cartshard-present/retroarch"]
+
+[dependencies]
+cartshard-core.path = "../../common/core"
+cartshard-files.path = "../../common/files"
+cartshard-gamate.path = "../../consoles/gamate"
+cartshard-present.path = "../../common/present"
+fluent-bundle = "0.16"
+
+[lints]
+workspace = true

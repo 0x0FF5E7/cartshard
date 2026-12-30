@@ -1,0 +1,14 @@
+/target/
+/private/
+*.log
+.DS_Store
+.vscode/
+.idea/
+
+# Never commit console software. Original test ROMs are built from source.
+*.bin
+*.rom
+*.sv
+*.zip
+*.7z
+!/consoles/gamate/asm/built/*.bin

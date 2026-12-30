@@ -1,0 +1,19 @@
+[package]
+name = "cartshard-cli"
+description = "Command-line tools that need no window"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "cartshard"
+path = "src/main.rs"
+
+[dependencies]
+cartshard-core.path = "../../common/core"
+cartshard-files.path = "../../common/files"
+cartshard-gamate.path = "../../consoles/gamate"
+
+[lints]
+workspace = true

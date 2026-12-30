@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Cartshard
+Comment=Play Gamate games
+Comment[fr]=Jouer aux jeux Gamate
+Exec=cartshard-player %f
+Icon=cartshard
+Categories=Game;Emulator;
