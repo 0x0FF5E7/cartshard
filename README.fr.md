@@ -7,8 +7,9 @@
 <h3 align="center">Restauration numérique et terrain de jeu pour les consoles oubliées.</h3>
 
 <p align="center">
+  Cartshard est un <b>émulateur avec un compilateur JIT</b> : pendant qu'un jeu tourne, il traduit son code en code x86-64.<br>
   Nous étudions une machine que l'histoire a laissée de côté, nous écrivons comment elle marche,<br>
-  et nous traduisons ses jeux en programmes natifs pour les PC d'aujourd'hui. Une console après l'autre.
+  et nous rendons ses jeux jouables sur les PC d'aujourd'hui. Une console après l'autre.
 </p>
 
 <p align="center">
@@ -44,6 +45,13 @@
 
 <p align="center"><img src="assets/readme/divider.svg" alt="" width="100%"></p>
 
+## Ce que Cartshard est, et ce qu'il n'est pas
+
+Cartshard est un **émulateur avec un compilateur JIT**, aussi appelé recompilateur dynamique : il traduit le code d'un jeu pendant que le
+jeu tourne, et un interpréteur exécute chaque partie jusqu'à ce que sa version native soit prête. Ce n'est **pas un recompilateur
+statique** : il ne change pas un jeu en programme natif autonome, et il ne garde aucun code compilé sur le disque. Le wiki
+[compare les trois méthodes](../../wiki/Native-Code-fr#ce-que-cartshard-est-et-ce-quil-nest-pas), et dit quand la méthode statique a du sens.
+
 ## La mission
 
 Certaines consoles ont disparu avant que le grand public n'en entende parler. Leurs jeux existent encore, mais peu de gens peuvent les
@@ -53,15 +61,15 @@ lancer, et moins encore savent expliquer comment la machine marchait. Cartshard 
 |---|---|
 | <img src="assets/readme/craft-archaeology.svg" alt="" width="44"> | **Archéologie du logiciel.** Rassembler ce qu'on sait d'une machine, nommer chaque source, et dire ce que personne ne sait |
 | <img src="assets/readme/craft-reverse-engineering.svg" alt="" width="44"> | **Rétro-ingénierie.** Transformer les questions ouvertes en expériences que chacun peut refaire |
-| <img src="assets/readme/craft-compiler.svg" alt="" width="44"> | **Compilation.** Traduire le code d'un jeu en code machine x86-64, au lieu de seulement imiter le processeur |
+| <img src="assets/readme/craft-compiler.svg" alt="" width="44"> | **Compilation.** Traduire le code d'un jeu en code machine x86-64 pendant qu'il tourne, au lieu d'interpréter chaque instruction |
 | <img src="assets/readme/craft-preservation.svg" alt="" width="44"> | **Préservation.** Garder le comportement d'origine, et le rendre facile à lancer, à étudier et à expliquer |
 
 <p align="center"><img src="assets/readme/divider.svg" alt="" width="100%"></p>
 
 ## Consoles
 
-Cartshard est une collection. Chaque console y entre de la même façon : son matériel est décrit, ses jeux deviennent des programmes
-natifs, et elle reçoit un jeu original que chacun peut lancer et partager. La Gamate a ouvert la liste. Les suivantes la rejoindront ici.
+Cartshard est une collection. Chaque console y entre de la même façon : son matériel est décrit, sa machine est ajoutée à l'émulateur, et
+elle reçoit un jeu original que chacun peut lancer et partager. La Gamate a ouvert la liste. Les suivantes la rejoindront ici.
 
 <p align="center">
   <a href="#la-gamate-la-première-console"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/console-gamate.png"><img src="assets/readme/console-gamate.gif" alt="Console 01, la Gamate : 1990, un processeur 6502, 160 pixels sur 150, quatre nuances de vert. Son jeu d'exemple tourne sur la carte" width="38%"></picture></a>
@@ -172,13 +180,13 @@ français et en anglais.
 
 | | |
 |---|---|
-| <img src="assets/readme/works.svg" alt="Marche" width="24"> | **[Code natif](../../wiki/Recompiler-fr)** qui garde le nombre de cycles de chaque instruction |
+| <img src="assets/readme/works.svg" alt="Marche" width="24"> | **[Compilateur JIT](../../wiki/Recompiler-fr)** : du code natif qui garde le nombre de cycles de chaque instruction |
 | <img src="assets/readme/works.svg" alt="Marche" width="24"> | **[Windows et Linux](../../wiki/Windows-and-Linux-fr)**, x86-64. Testé sous Windows 11, avec [toute la liste de vérifications](../../wiki/Windows-and-Linux-fr#à-vérifier-sur-un-vrai-pc-windows) |
 | <img src="assets/readme/works.svg" alt="Marche" width="24"> | **[Clavier, souris et manette](../../wiki/Feature-Controls-fr)**. Testés avec une manette Xbox sous Windows 11, vibrations comprises |
 | <img src="assets/readme/works.svg" alt="Marche" width="24"> | **[Image HD](../../wiki/Feature-Picture-and-Filters-fr)**, thèmes de couleurs, filtres LCD et télévision, filtres RetroArch |
 | <img src="assets/readme/works.svg" alt="Marche" width="24"> | **[Sauvegardes](../../wiki/Feature-Saves-and-Rewind-fr)** sur dix emplacements, reprise, rembobinage, avance rapide, [enregistrements](../../wiki/Feature-Replays-fr), [codes de triche](../../wiki/Feature-Cheats-fr) |
 | <img src="assets/readme/works.svg" alt="Marche" width="24"> | **[Accessibilité](../../wiki/Feature-Accessibility-fr)** : grand texte, contraste, jeu à une main, éclairs adoucis. Les lecteurs d'écran ne sont pas encore reliés |
-| <img src="assets/readme/works.svg" alt="Marche" width="24"> | **[Export](../../wiki/Feature-Export-fr)** d'un jeu en un seul `.exe` ou `.AppImage`, pour ton usage personnel |
+| <img src="assets/readme/works.svg" alt="Marche" width="24"> | **[Export](../../wiki/Feature-Export-fr)** d'un jeu en un seul `.exe` ou `.AppImage`, avec le jeu et Cartshard à l'intérieur, pour ton usage personnel |
 | <img src="assets/readme/experimental.svg" alt="Expérimental" width="24"> | Manettes sous Linux, [son propre et son HD](../../wiki/Feature-Sound-fr) (mêmes notes, vérifiées par le programme, mais pas comparées à l'oreille) |
 | <img src="assets/readme/planned.svg" alt="Prévu" width="24"> | Une deuxième console, le lien avec les lecteurs d'écran, les raccourcis des jeux sous Windows |
 
@@ -193,7 +201,7 @@ La [liste des fonctions](../../wiki/Features-fr) donne l'état de chacune, et ex
 flowchart LR
     G[("Ton fichier de jeu")] --> D["Décodeur<br/>instructions 6502"]
     D --> I["Interpréteur<br/><i>la référence</i>"]
-    D --> R["Recompilateur<br/><i>Cranelift</i>"]
+    D --> R["Compilateur JIT<br/><i>Cranelift</i>"]
     R --> N["Code natif x86-64"]
     I --> M
     N --> M["La console<br/>mémoire · écran · son · minuterie"]
@@ -208,13 +216,15 @@ flowchart LR
 ```
 
 1. **Décoder.** Le programme suit le code du jeu pendant qu'il tourne. Il n'a jamais besoin du code source.
-2. **Traduire.** Chaque partie devient du code machine qui garde les résultats *et* le nombre de cycles.
+2. **Traduire.** Le compilateur JIT change chaque partie en code machine qui garde les résultats *et* le nombre de cycles. L'interpréteur
+   exécute la partie jusqu'à ce que ce code soit prêt.
 3. **Vérifier.** Un interpréteur simple sert de juge. Dans les tests, les deux doivent donner exactement la même machine après chaque
    image.
 4. **Présenter.** L'image, le son et le confort s'ajoutent autour de la machine, et ne la changent jamais.
 
-Le processeur est traduit. L'écran, la puce sonore et la minuterie sont reproduits par un petit programme, comme dans un émulateur. Nous
-préférons le dire.
+Seul le code du processeur est traduit. L'écran, la puce sonore et la minuterie sont reproduits par un petit programme, comme dans les
+autres émulateurs. Un PC n'a pas besoin du compilateur JIT pour jouer aux jeux Gamate à vitesse normale :
+[l'interpréteur suffirait](../../wiki/Performance-fr#alors-pourquoi-du-code-natif-).
 
 ### Architecture
 
@@ -282,7 +292,7 @@ Les paquets demandent [quelques outils de plus](../../wiki/Windows-and-Linux-fr#
 | | Étape | État |
 |---|---|---|
 | <img src="assets/readme/works.svg" alt="Marche" width="24"> | **M0** Spécification | Approuvée |
-| <img src="assets/readme/works.svg" alt="Marche" width="24"> | **M1** Les jeux deviennent du code natif | Terminée |
+| <img src="assets/readme/works.svg" alt="Marche" width="24"> | **M1** Compilateur JIT : le code d'un jeu est traduit pendant qu'il tourne | Terminée |
 | <img src="assets/readme/works.svg" alt="Marche" width="24"> | **M2** Un vrai lecteur | Terminée, et testée avec une manette Xbox |
 | <img src="assets/readme/works.svg" alt="Marche" width="24"> | **M3** Image et son HD | Terminée |
 | <img src="assets/readme/works.svg" alt="Marche" width="24"> | **M4** Version 1.0 | **Terminée et prête** |
@@ -298,7 +308,7 @@ anglais)
 | Pour apprendre | Lire |
 |---|---|
 | Quelles consoles sont ici, et ce qu'on sait d'elles | [Consoles](../../wiki/Consoles-fr), [Gamate](../../wiki/Gamate-fr) |
-| Comment le code 6502 devient du code x86-64 | [Recompilateur](../../wiki/Recompiler-fr), [Code natif](../../wiki/Native-Code-fr) |
+| Comment le compilateur JIT change le code 6502 en code x86-64 | [Recompilateur](../../wiki/Recompiler-fr), [Code natif](../../wiki/Native-Code-fr) |
 | Comment le programme est fait | [Interface](../../wiki/User-Interface-fr), [Fonctions](../../wiki/Features-fr) |
 | Ce qui a été testé, trouvé, ou jamais résolu | [Index des recherches](../../wiki/Research-Index-fr), [Questions ouvertes](../../wiki/Open-Questions-fr) |
 | D'où vient chaque fait | [Bibliographie](../../wiki/Bibliography-fr), [Degrés de preuve](../../wiki/Evidence-Levels-fr) |

@@ -4,6 +4,11 @@ This file follows [Keep a Changelog](https://keepachangelog.com). Versions follo
 
 ## Unreleased
 
+### Documentation
+- The README, the wiki, the roadmap and the security policy now say clearly what Cartshard is: an emulator with a JIT compiler. Some
+  sentences said that it turns games into native programs, which describes a static recompiler. The program did not change. The wiki
+  compares an interpreter, a JIT compiler and static recompilation, and says when the last one makes sense
+
 ### Licence
 - Note about the name and the logo, from section 7 of the GPL, points (c) and (e): a modified version must use another name and another logo,
   and must say that it is modified. It is in the README, on the wiki, and next to the images in `assets/NOTICE`. Version 1.0.0 was published

@@ -7,8 +7,9 @@
 <h3 align="center">Digital restoration and playground for forgotten game consoles.</h3>
 
 <p align="center">
+  Cartshard is an <b>emulator with a JIT compiler</b>: while a game runs, it translates the game's code into x86-64 code.<br>
   We study a machine that history left behind, write down how it works,<br>
-  and translate its games into native programs for today's PCs. One console after another.
+  and make its games playable on today's PCs. One console after another.
 </p>
 
 <p align="center">
@@ -44,6 +45,13 @@
 
 <p align="center"><img src="assets/readme/divider.svg" alt="" width="100%"></p>
 
+## What Cartshard is, and what it is not
+
+Cartshard is an **emulator with a JIT compiler**, also called a dynamic recompiler: it translates the code of a game while the game runs,
+and an interpreter runs each part until its native version is ready. It is **not a static recompiler**: it does not turn a game into a
+standalone native program, and it keeps no compiled code on the disk. The wiki
+[compares the three ways](../../wiki/Native-Code#what-cartshard-is-and-what-it-is-not), and says when the static one makes sense.
+
 ## The mission
 
 Some consoles disappeared before most people heard of them. Their games survive, but few people can run them, and fewer can explain how
@@ -53,14 +61,14 @@ the machine worked. Cartshard brings four crafts together to change that:
 |---|---|
 | <img src="assets/readme/craft-archaeology.svg" alt="" width="44"> | **Software archaeology.** Collect what is known about a machine, name each source, and say what nobody knows |
 | <img src="assets/readme/craft-reverse-engineering.svg" alt="" width="44"> | **Reverse engineering.** Turn open questions into experiments that anyone can repeat |
-| <img src="assets/readme/craft-compiler.svg" alt="" width="44"> | **Compiler technology.** Translate the code of a game into x86-64 machine code, instead of only imitating the processor |
+| <img src="assets/readme/craft-compiler.svg" alt="" width="44"> | **Compiler technology.** Translate the code of a game into x86-64 machine code while it runs, instead of interpreting each instruction |
 | <img src="assets/readme/craft-preservation.svg" alt="" width="44"> | **Preservation.** Keep the behaviour of the original, and make it easy to run, to study and to explain |
 
 <p align="center"><img src="assets/readme/divider.svg" alt="" width="100%"></p>
 
 ## Consoles
 
-Cartshard is a collection. Every console enters it the same way: its hardware is written down, its games become native programs, and it
+Cartshard is a collection. Every console enters it the same way: its hardware is written down, its machine is added to the emulator, and it
 gets one original game that anyone may run and share. The Gamate opened the list. The next ones will join it here.
 
 <p align="center">
@@ -169,13 +177,13 @@ in French.
 
 | | |
 |---|---|
-| <img src="assets/readme/works.svg" alt="Works" width="24"> | **[Native code](../../wiki/Recompiler)** that keeps the number of cycles of each instruction |
+| <img src="assets/readme/works.svg" alt="Works" width="24"> | **[JIT compiler](../../wiki/Recompiler)**: native code that keeps the number of cycles of each instruction |
 | <img src="assets/readme/works.svg" alt="Works" width="24"> | **[Windows and Linux](../../wiki/Windows-and-Linux)**, x86-64. Tested on Windows 11, with [the whole list of checks](../../wiki/Windows-and-Linux#to-check-on-a-real-windows-pc) |
 | <img src="assets/readme/works.svg" alt="Works" width="24"> | **[Keyboard, mouse and pad](../../wiki/Feature-Controls)**. Tested with an Xbox controller on Windows 11, vibration included |
 | <img src="assets/readme/works.svg" alt="Works" width="24"> | **[HD picture](../../wiki/Feature-Picture-and-Filters)**, colour themes, LCD and television filters, RetroArch presets |
 | <img src="assets/readme/works.svg" alt="Works" width="24"> | **[Saves](../../wiki/Feature-Saves-and-Rewind)** in ten slots, resume, rewind, fast-forward, [replays](../../wiki/Feature-Replays), [cheats](../../wiki/Feature-Cheats) |
 | <img src="assets/readme/works.svg" alt="Works" width="24"> | **[Accessibility](../../wiki/Feature-Accessibility)**: large text, contrast, one hand, softer flashes. Screen readers are not connected yet |
-| <img src="assets/readme/works.svg" alt="Works" width="24"> | **[Export](../../wiki/Feature-Export)** of a game as one `.exe` or `.AppImage`, for your personal use |
+| <img src="assets/readme/works.svg" alt="Works" width="24"> | **[Export](../../wiki/Feature-Export)** of a game as one `.exe` or `.AppImage`, with the game and Cartshard inside, for your personal use |
 | <img src="assets/readme/experimental.svg" alt="Experimental" width="24"> | Pads on Linux, [clean and HD sound](../../wiki/Feature-Sound) (same notes, checked by the program, but not compared by ear) |
 | <img src="assets/readme/planned.svg" alt="Planned" width="24"> | A second console, the link with screen readers, shortcuts of games on Windows |
 
@@ -190,7 +198,7 @@ The [feature list](../../wiki/Features) gives the state of each one, and how it 
 flowchart LR
     G[("Your game file")] --> D["Decoder<br/>6502 instructions"]
     D --> I["Interpreter<br/><i>the reference</i>"]
-    D --> R["Recompiler<br/><i>Cranelift</i>"]
+    D --> R["JIT compiler<br/><i>Cranelift</i>"]
     R --> N["Native x86-64 code"]
     I --> M
     N --> M["The console<br/>memory · screen · sound · timer"]
@@ -205,12 +213,14 @@ flowchart LR
 ```
 
 1. **Decode.** The program follows the code of the game while it runs. It never needs the source code.
-2. **Translate.** Each part becomes machine code that keeps the results *and* the number of cycles.
+2. **Translate.** The JIT compiler turns each part into machine code that keeps the results *and* the number of cycles. The interpreter
+   runs the part until this code is ready.
 3. **Check.** A simple interpreter is the judge. In the tests, both must give exactly the same machine after every frame.
 4. **Present.** Picture, sound and comfort are added around the machine, and never change it.
 
-The processor is translated. The screen, the sound chip and the timer are reproduced by a small runtime, as an emulator does. We prefer to
-say so.
+Only the code of the processor is translated. The screen, the sound chip and the timer are reproduced by a small runtime, as in other
+emulators. A PC does not need the JIT compiler to play Gamate games at normal speed:
+[the interpreter would be enough](../../wiki/Performance#so-why-native-code).
 
 ### Architecture
 
@@ -276,7 +286,7 @@ start in the code.
 | | Milestone | State |
 |---|---|---|
 | <img src="assets/readme/works.svg" alt="Works" width="24"> | **M0** Specification | Approved |
-| <img src="assets/readme/works.svg" alt="Works" width="24"> | **M1** Games become native code | Done |
+| <img src="assets/readme/works.svg" alt="Works" width="24"> | **M1** JIT compiler: the code of a game is translated while it runs | Done |
 | <img src="assets/readme/works.svg" alt="Works" width="24"> | **M2** A real player | Done, and tested with an Xbox controller |
 | <img src="assets/readme/works.svg" alt="Works" width="24"> | **M3** HD picture and sound | Done |
 | <img src="assets/readme/works.svg" alt="Works" width="24"> | **M4** Version 1.0 | **Finished and ready** |
@@ -291,7 +301,7 @@ written for them yet. [Full roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.m
 | To learn | Read |
 |---|---|
 | Which consoles are here, and what is known about them | [Consoles](../../wiki/Consoles), [Gamate](../../wiki/Gamate) |
-| How 6502 code becomes x86-64 code | [Recompiler](../../wiki/Recompiler), [Native Code](../../wiki/Native-Code) |
+| How the JIT compiler turns 6502 code into x86-64 code | [Recompiler](../../wiki/Recompiler), [Native Code](../../wiki/Native-Code) |
 | How the program is made | [User Interface](../../wiki/User-Interface), [Features](../../wiki/Features) |
 | What was tested, found, or never solved | [Research Index](../../wiki/Research-Index), [Open Questions](../../wiki/Open-Questions) |
 | Where each fact comes from | [Bibliography](../../wiki/Bibliography), [Evidence Levels](../../wiki/Evidence-Levels) |

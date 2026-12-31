@@ -2,8 +2,9 @@
 
 [English](#security-policy) · [Français](#en-français)
 
-Cartshard reads files that can come from anyone: games, saves, recordings, cheats, themes, backups. It also turns the code of a game into
-native code. A mistake there can harm the player, so reports are welcome.
+Cartshard reads files that can come from anyone: games, saves, recordings, cheats, themes, backups. It is also an emulator with a JIT
+compiler: it translates the code of a game into native code while the game runs. A mistake there can harm the player, so reports are
+welcome.
 
 ## Versions that receive fixes
 

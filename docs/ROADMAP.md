@@ -5,11 +5,11 @@
 | Milestone | What you get | Proof that it is done | Status |
 |---|---|---|---|
 | **M0 Specification** | A clear plan | A specification, reviewed | ✅ Approved |
-| **M1 Transformer** | A Gamate game becomes native code | A game runs natively, matches the interpreter and passes the 5× speed test | ✅ Done on Windows and Linux |
+| **M1 JIT compiler** | The code of a Gamate game is translated while it runs | A game runs in native code, matches the interpreter and passes the 5× speed test | ✅ Done on Windows and Linux |
 | **M2 Player** | You can really play | Windows app with menus, Xbox pad, keyboard and mouse, sound, first filters, save states, resume and rewind. Linux AppImage too | ✅ Done. Tested on Windows 11 with an Xbox controller |
 | **M3 HD** | Better picture, better music, all filters | HD picture up to 4K, HD sound and filters work on existing games, with no change to the gameplay | ✅ Done on Windows and Linux |
 | **M4 Version 1.0** | Final menus and accessibility | Finished design in English and French, public release | ✅ Finished and ready on 30 December 2026 |
-| **M5 Beyond** | Other consoles | A second console runs natively, without changing the core | ⚪ Later |
+| **M5 Beyond** | Other consoles | A second console runs in native code, without changing the core | ⚪ Later |
 
 ## Left for after 1.0
 
@@ -27,7 +27,7 @@ Version 1.0 was declared finished with these points open. None of them stops a g
 2. Tools to build the test games, based on `ca65`
 3. Gamate memory, screen, timer and controller, without sound
 4. One original mini-game, to test without any commercial ROM
-5. Transformer: cartridge to native code
+5. JIT compiler: 6502 code to native code, while the game runs
 6. Frame-by-frame comparison of the two modes
 7. Speed measurement and decision
 
